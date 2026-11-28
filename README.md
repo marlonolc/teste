@@ -37,7 +37,7 @@ Arad -> Sibiu -> Rimnicu Vilcea -> Pitesti -> Bucharest
 
 | Arquivo | Conteúdo |
 | :--- | :--- |
-| `mapa.py` | Base de dados do problema (grafo de estradas e heurística $h(n)$). |
+| `mapa.py` | Base de dados do problema (grafo de estradas e heurística $h(n)$ ). |
 | `fase1_explorar.py` | Leitura e navegação nos dicionários, listas e tuplas + desafios de filtragem. |
 | `fase2_caminhos.py` | Criação das primeiras funções (`def`) para calcular custos e valores $g(n)$, $h(n)$ e $f(n)$. |
 | `fase3_fronteira.py` | Estruturação do nó de busca e manipulação manual da fronteira com ordenação `lambda`. |
