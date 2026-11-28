@@ -48,32 +48,6 @@ Arad -> Sibiu -> Rimnicu Vilcea -> Pitesti -> Bucharest
 
 ---
 
-## Estruturas de Dados Utilizadas (`mapa.py` e algoritmos)
-
-O projeto combina quatro estruturas nativas do Python para representar o problema e controlar a busca:
-
-### 1. Dicionários (`dict`) — `{chave: valor}`
-Usados para acesso instantâneo às informações de qualquer cidade pelo seu nome (`str`):
-* **`mapa_romenia`**: Representa o grafo não dirigido das 20 cidades. A **chave** é o nome da cidade (ex: `'Arad'`) e o **valor** é uma lista com suas estradas conectadas. Como as estradas são de mão dupla, cada conexão aparece nos dois sentidos (ex: `'Arad'` tem `'Zerind'` e `'Zerind'` tem `'Arad'`).
-* **`heuristica_bucareste`**: Tabela de consulta da função heurística $h(n)$. A **chave** é o nome da cidade e o **valor** é um número inteiro (`int`) representando a distância em linha reta (km) até `'Bucharest'` (onde `heuristica_bucareste['Bucharest'] == 0`).
-
-### 2. Listas (`list`) — `[item1, item2, ...]`
-Estruturas ordenadas e mutáveis utilizadas em três contextos:
-* **Lista de adjacência (no mapa):** Cada cidade possui uma lista de estradas que saem dela. Ex: `[('Zerind', 75), ('Sibiu', 140), ('Timisoara', 118)]`.
-* **`caminho` (dentro de cada nó):** Registra a sequência cronológica de cidades visitadas desde a origem até o ponto atual (ex: `['Arad', 'Sibiu', 'Rimnicu Vilcea']`). Ao gerar um filho, cria-se uma nova lista com `caminho + [vizinho]` para não alterar o caminho dos nós irmãos na memória.
-* **`fronteira`:** Fila de prioridade gerenciada manualmente como uma lista de nós candidatos à expansão. É reordenada a cada ciclo via `.sort()` e tem seu melhor elemento extraído pelo início com `.pop(0)`.
-
-### 3. Tuplas (`tuple`) — `(item1, item2, ...)`
-Estruturas ordenadas e imutáveis, ideais para agrupar registros fixos:
-* **Aresta/Estrada (no mapa):** Tupla de 2 posições `(vizinho, custo_km)`, como `('Sibiu', 140)`.
-* **Nó de busca (na fronteira):** Tupla de 4 posições `(f, g, cidade, caminho)`, como `(393, 140, 'Sibiu', ['Arad', 'Sibiu'])`. O valor `f` fica propositalmente na posição `[0]` para facilitar a ordenação pelo menor custo total estimado.
-
-### 4. Conjuntos (`set`) — `set()`
-Coleção não ordenada e sem elementos duplicados:
-* **`explorados`:** Armazena os nomes das cidades (`str`) que já foram retiradas da fronteira e expandidas. Permite verificar em tempo constante (`if vizinho not in explorados:`) se uma cidade já foi visitada, evitando loops infinitos (ex: ir de Arad para Sibiu e voltar para Arad).
-
----
-
 ## Detalhamento das Funções
 
 ### Fase 1: `fase1_explorar.py` (Navegação nos Dados)
