@@ -91,7 +91,7 @@ Executa instruções sequenciais diretamente para inspecionar `mapa.py`:
 * **`def expandir(no, explorados)`**
   * **Funcionamento:** Desempacota o `no` recebido, inicializa `filhos = []` e percorre `mapa_romenia[cidade_atual]`. Se `vizinho in explorados`, usa `continue` para ignorá-lo. Caso contrário, calcula `novo_g` e `novo_f` e adiciona a nova tupla `(novo_f, novo_g, vizinho, caminho + [vizinho])` à lista `filhos`, retornando-a ao final.
 * **Chamadas e Desafio da Fase 4:**
-  * Cria um conjunto vazio, para uma busca mais eficiente futuramente, executa um laço `for rodada in [1, 2, 3]:` que ordena a fronteira, retira o menor nó com `.pop(0)`, adiciona a cidade ao conjunto `explorados.add(cidade)` e concatena os filhos retornados por `expandir(no, explorados)` à `fronteira`.
+  * Cria um conjunto vazio com `explorados = set()`, para uma busca mais eficiente futuramente, executa um laço `for rodada in [1, 2, 3]:` que ordena a fronteira, retira o menor nó com `.pop(0)`, adiciona a cidade ao conjunto `explorados.add(cidade)` e concatena os filhos retornados por `expandir(no, explorados)` à `fronteira`.
   * **Desafio:** Amplia o laço para `range(1, 7)`. Na rodada 6, `'Bucharest'` ($f = 418$) é extraída, mas o laço não interrompe porque ainda não existe o teste de condição de parada (objetivo atingido).
 
 ---
