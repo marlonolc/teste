@@ -74,10 +74,10 @@ Coleção não ordenada e sem elementos duplicados:
 
 ---
 
-## Detalhamento das Funções (`def`) e Chamadas por Arquivo
+## Detalhamento das Funções
 
 ### Fase 1: `fase1_explorar.py` (Navegação nos Dados)
-Este arquivo não define funções (`def`), executando instruções sequenciais diretamente para inspecionar `mapa.py`:
+Executa instruções sequenciais diretamente para inspecionar `mapa.py`:
 * **Execução principal:** Importa os dicionários, verifica o total de chaves com `len()`, acessa elementos encadeados (`mapa_romenia['Arad'][0][1]`) e desempacota tuplas em laços (`for vizinho, custo in ...`).
 * **Desafios da Fase 1:**
   1. Filtra cidades sem saída (grau 1) testando `len(mapa_romenia[cidade]) == 1` (resultado: *Giurgiu, Eforie e Neamt*).
