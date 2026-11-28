@@ -53,7 +53,7 @@ Arad -> Sibiu -> Rimnicu Vilcea -> Pitesti -> Bucharest
 O projeto combina quatro estruturas nativas do Python para representar o problema e controlar a busca:
 
 ### 1. Dicionários (`dict`) — `{chave: valor}`
-Usados para acesso instantâneo ( $O(1)$ ) às informações de qualquer cidade pelo seu nome (`str`):
+Usados para acesso instantâneo às informações de qualquer cidade pelo seu nome (`str`):
 * **`mapa_romenia`**: Representa o grafo não dirigido das 20 cidades. A **chave** é o nome da cidade (ex: `'Arad'`) e o **valor** é uma lista com suas estradas conectadas. Como as estradas são de mão dupla, cada conexão aparece nos dois sentidos (ex: `'Arad'` tem `'Zerind'` e `'Zerind'` tem `'Arad'`).
 * **`heuristica_bucareste`**: Tabela de consulta da função heurística $h(n)$. A **chave** é o nome da cidade e o **valor** é um número inteiro (`int`) representando a distância em linha reta (km) até `'Bucharest'` (onde `heuristica_bucareste['Bucharest'] == 0`).
 
