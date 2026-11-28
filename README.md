@@ -65,7 +65,7 @@ Executa instruções sequenciais diretamente para inspecionar `mapa.py`:
 * **`def custo_da_estrada(origem, destino)`**
   * **Funcionamento:** Percorre a lista de tuplas `(vizinho, custo)` em `mapa_romenia[origem]`. Se encontrar `vizinho == destino`, retorna imediatamente o `custo` em km. Se o laço terminar sem encontrar ligação direta, retorna `None`.
 * **`def custo_do_caminho(caminho)`**
-  * **Funcionamento:** Inicializa `total = 0` e percorre os índices com tamanho `range(len(caminho) - 1)`, pois entre a quantidade de cidades citadas, existem `total de cidades - 1)` estradas. A cada passo, chama `custo_da_estrada(caminho[i], caminho[i + 1])`, onde `caminho[i + 1]` é a próxima cidade inserida, e acumula o valor retornado em `total`.
+  * **Funcionamento:** Inicializa `total = 0` e percorre os índices com tamanho `range(len(caminho) - 1)`, pois entre a quantidade de cidades citadas, existem `total de cidades - 1` estradas. A cada passo, chama `custo_da_estrada(caminho[i], caminho[i + 1])`, onde `caminho[i + 1]` é a próxima cidade inserida, e acumula o valor retornado em `total`.
 * **`def mostrar_g_h_f(caminho)`**
   * **Funcionamento:** Imprime uma tabela formatada com os valores de $g(n)$, $h(n)$ e $f(n)$ para cada parada de uma rota. Usa fatiamento de lista (`caminho[:i + 1]`) passado para `custo_do_caminho()` para obter o custo acumulado $g(n)$ até aquele ponto, soma com `heuristica_bucareste[cidade]` ( $h(n)$ ) e exibe $f(n) = g(n) + h(n)$.
 * **Chamadas e Desafios da Fase 2:**
@@ -76,11 +76,11 @@ Executa instruções sequenciais diretamente para inspecionar `mapa.py`:
 ---
 
 ### Fase 3: `fase3_fronteira.py` (O Nó de Busca e a Fronteira)
-Não define funções (`def`), simulando passo a passo a primeira expansão da árvore de busca:
+
 * **Execução principal:** Cria a tupla `no_inicial = (366, 0, 'Arad', ['Arad'])`, insere na lista `fronteira`, remove com `fronteira.pop(0)`, gera os 3 vizinhos de Arad calculando `novo_g`, `novo_h` e `novo_f`, ordena a lista com `fronteira.sort(key=lambda no: no[0])` e extrai o próximo nó de menor $f$ (*Sibiu*, $f = 393$).
 * **Desafios da Fase 3:**
   1. Expande manualmente os vizinhos de `'Sibiu'` e reordena por `no[0]` ($f$), evidenciando que `'Arad'` retorna à fronteira ($f = 646$) por ainda não haver controle de cidades já visitadas.
-  2. Altera o critério de ordenação para `key=lambda no: no[1]` (ordenando apenas pelo custo real $g(n)$), simulando a **Busca de Custo Uniforme**, onde `'Zerind'` ($g = 75$) passa a ser o primeiro nó escolhido.
+  2. Altera o critério de ordenação para `key=lambda no: no[1]` (ordenando apenas pelo custo real $g(n)$ ), simulando a **Busca de Custo Uniforme**, onde `'Zerind'` ($g = 75$) passa a ser o primeiro nó escolhido.
 
 ---
 
@@ -91,7 +91,7 @@ Não define funções (`def`), simulando passo a passo a primeira expansão da �
 * **`def expandir(no, explorados)`**
   * **Funcionamento:** Desempacota o `no` recebido, inicializa `filhos = []` e percorre `mapa_romenia[cidade_atual]`. Se `vizinho in explorados`, usa `continue` para ignorá-lo. Caso contrário, calcula `novo_g` e `novo_f` e adiciona a nova tupla `(novo_f, novo_g, vizinho, caminho + [vizinho])` à lista `filhos`, retornando-a ao final.
 * **Chamadas e Desafio da Fase 4:**
-  * Executa um laço `for rodada in [1, 2, 3]:` que ordena a fronteira, retira o menor nó com `.pop(0)`, adiciona a cidade ao conjunto `explorados.add(cidade)` e concatena os filhos retornados por `expandir(no, explorados)` à `fronteira`.
+  * Cria um conjunto vazio, para uma busca mais eficiente futuramente, executa um laço `for rodada in [1, 2, 3]:` que ordena a fronteira, retira o menor nó com `.pop(0)`, adiciona a cidade ao conjunto `explorados.add(cidade)` e concatena os filhos retornados por `expandir(no, explorados)` à `fronteira`.
   * **Desafio:** Amplia o laço para `range(1, 7)`. Na rodada 6, `'Bucharest'` ($f = 418$) é extraída, mas o laço não interrompe porque ainda não existe o teste de condição de parada (objetivo atingido).
 
 ---
@@ -107,7 +107,7 @@ Não define funções (`def`), simulando passo a passo a primeira expansão da �
     5. Se a fronteira esvaziar sem achar destino, retorna `(None, float('inf'))`.
 * **Chamadas e Desafios da Fase 5:**
   * Chama `busca_a_estrela('Arad', 'Bucharest')` e imprime o caminho ótimo (418 km, 4 estradas).
-  * **`def busca_a_estrela_desafio(inicio, objetivo)`:** Altera a ordenação para `key=lambda no: no[2]` (ordenando alfabeticamente pelo nome da cidade, ou por $h(n)$ conforme proposto no enunciado da busca gulosa), resultando no caminho subótimo de 450 km via Fagaras.
+  * **`def busca_a_estrela_desafio(inicio, objetivo)`:** Altera a ordenação para `key=lambda no: no[2]`, selecionando o terceiro elemento da lista ($h(n)$) como objetivo de ordenação, resultando no caminho de 450 km via Fagaras.
   * **`def busca_a_estrela_desafio2(inicio, objetivo)`:** Move o teste `if vizinho == objetivo:` para dentro do laço `for` (no momento em que o filho é gerado). Assim que `'Fagaras'` gera `'Bucharest'`, a busca encerra prematuramente devolvendo 450 km antes de explorar `'Pitesti'` (418 km).
 
 ---
