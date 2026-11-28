@@ -117,7 +117,7 @@ Executa instruções sequenciais diretamente para inspecionar `mapa.py`:
 * **`def resumo_fronteira(fronteira)`**
   * **Funcionamento:** Versão compacta de `mostrar_fronteira` que utiliza uma expressão geradora dentro de `', '.join(...)` para retornar a string formatada da fronteira sem imprimir diretamente.
 * **`def busca_a_estrela(inicio, objetivo, grafo, heuristica, mostrar=True)`**
-  * **Funcionamento:** Generaliza o algoritmo da Fase 5 recebendo o `grafo` e a `heuristica` como parâmetros, além de um contador `iteracao` e a flag opcional `mostrar=True` para exibir o rastro completo de cada expansão. Usa `grafo.get(cidade_atual, [])` para evitar `KeyError` caso uma cidade não tenha saídas cadastradas. *(No arquivo `desafio6.py`, esta função também retorna o número de `iteracao` junto com o caminho e o custo).*
+  * **Funcionamento:** Generaliza o algoritmo da Fase 5 recebendo o `grafo` e a `heuristica` como parâmetros, além de um contador `iteracao` e a flag opcional `mostrar=True` para exibir o rastro completo de cada expansão. Usa `grafo.get(cidade_atual, [])` para evitar `KeyError` caso uma cidade não tenha saídas cadastradas.
 * **`def main()`**
   * **Funcionamento:** Orquestra a execução principal do programa:
     1. Chama `busca_a_estrela` de `'Arad'` para `'Bucharest'` com rastro ativado (`mostrar=True`).
