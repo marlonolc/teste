@@ -65,9 +65,9 @@ Executa instruções sequenciais diretamente para inspecionar `mapa.py`:
 * **`def custo_da_estrada(origem, destino)`**
   * **Funcionamento:** Percorre a lista de tuplas `(vizinho, custo)` em `mapa_romenia[origem]`. Se encontrar `vizinho == destino`, retorna imediatamente o `custo` em km. Se o laço terminar sem encontrar ligação direta, retorna `None`.
 * **`def custo_do_caminho(caminho)`**
-  * **Funcionamento:** Inicializa `total = 0` e percorre os índices de `0` até `len(caminho) - 2` (`range(len(caminho) - 1)`). A cada passo, chama `custo_da_estrada(caminho[i], caminho[i + 1])` e acumula o valor retornado em `total`.
+  * **Funcionamento:** Inicializa `total = 0` e percorre os índices com tamanho `range(len(caminho) - 1)`, pois entre a quantidade de cidades citadas, existem `total de cidades - 1)` estradas. A cada passo, chama `custo_da_estrada(caminho[i], caminho[i + 1])`, onde `caminho[i + 1]` é a próxima cidade inserida, e acumula o valor retornado em `total`.
 * **`def mostrar_g_h_f(caminho)`**
-  * **Funcionamento:** Imprime uma tabela formatada com os valores de $g(n)$, $h(n)$ e $f(n)$ para cada parada de uma rota. Usa fatiamento de lista (`caminho[:i + 1]`) passado para `custo_do_caminho()` para obter o custo acumulado $g(n)$ até aquele ponto, soma com `heuristica_bucareste[cidade]` ($h(n)$) e exibe $f(n) = g(n) + h(n)$.
+  * **Funcionamento:** Imprime uma tabela formatada com os valores de $g(n)$, $h(n)$ e $f(n)$ para cada parada de uma rota. Usa fatiamento de lista (`caminho[:i + 1]`) passado para `custo_do_caminho()` para obter o custo acumulado $g(n)$ até aquele ponto, soma com `heuristica_bucareste[cidade]` ( $h(n)$ ) e exibe $f(n) = g(n) + h(n)$.
 * **Chamadas e Desafios da Fase 2:**
   * Testa `custo_da_estrada('Arad', 'Sibiu')` (140 km) e `'Arad' -> 'Bucharest'` (`None`).
   * Compara a rota por Fagaras (450 km) com a rota por Pitesti (418 km) chamando `custo_do_caminho()` e `mostrar_g_h_f()`.
