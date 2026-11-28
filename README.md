@@ -107,7 +107,7 @@ Executa instruções sequenciais diretamente para inspecionar `mapa.py`:
     5. Se a fronteira esvaziar sem achar destino, retorna `(None, float('inf'))`.
 * **Chamadas e Desafios da Fase 5:**
   * Chama `busca_a_estrela('Arad', 'Bucharest')` e imprime o caminho ótimo (418 km, 4 estradas).
-  * **`def busca_a_estrela_desafio(inicio, objetivo)`:** Altera a ordenação para `key=lambda no: no[2]`, selecionando o terceiro elemento da lista ($h(n)$) como objetivo de ordenação, resultando no caminho de 450 km via Fagaras.
+  * **`def busca_a_estrela_desafio(inicio, objetivo)`:** Altera a ordenação para `key=lambda no: no[2]`, selecionando o terceiro elemento da lista ( $h(n)$ ) como objetivo de ordenação, resultando no caminho de 450 km via Fagaras.
   * **`def busca_a_estrela_desafio2(inicio, objetivo)`:** Move o teste `if vizinho == objetivo:` para dentro do laço `for` (no momento em que o filho é gerado). Assim que `'Fagaras'` gera `'Bucharest'`, a busca encerra prematuramente devolvendo 450 km antes de explorar `'Pitesti'` (418 km).
 
 ---
